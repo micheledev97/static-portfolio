@@ -1,0 +1,6 @@
+node_modules/
+# Rendi facoltativo ignorare dist. Se usi il branch gh-pages, puoi ignorarlo.
+# dist/
+.DS_Store
+.idea/
+npm-debug.log*

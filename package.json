@@ -1,0 +1,19 @@
+{
+  "name": "staticportfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio statico single-page (HTML/CSS) con build pipeline via npm scripts.",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build:dirs": "shx mkdir -p dist/styles dist/assets/img dist/assets/fonts",
+    "build:css": "cleancss -O2 --source-map -o dist/styles/main.css src/styles/main.css",
+    "copy:html": "shx cp src/index.html dist/index.html",
+    "copy:assets": "shx cp -r src/assets/* dist/assets/",
+    "build": "npm run clean && npm run build:dirs && npm run build:css && npm run copy:html && npm run copy:assets"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3",
+    "rimraf": "^5.0.5",
+    "shx": "^0.3.4"
+  }
+}
